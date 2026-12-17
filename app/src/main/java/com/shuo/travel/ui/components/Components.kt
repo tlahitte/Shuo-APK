@@ -37,6 +37,7 @@ fun iconResource(name: String): Int = when (name) {
     "signpost" -> R.drawable.ic_signpost; "cross" -> R.drawable.ic_cross
     "messages-square" -> R.drawable.ic_messages_square; "wallet" -> R.drawable.ic_wallet
     "landmark" -> R.drawable.ic_landmark; "house" -> R.drawable.ic_house
+    "images" -> R.drawable.ic_images
     "star" -> R.drawable.ic_star; "layout-grid" -> R.drawable.ic_layout_grid
     "plus" -> R.drawable.ic_plus; "minus" -> R.drawable.ic_minus; "search" -> R.drawable.ic_search
     "x" -> R.drawable.ic_x; "arrow-left" -> R.drawable.ic_arrow_left

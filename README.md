@@ -1,16 +1,26 @@
-# Shuo · Offline Chinese travel cards
+# Shuo · Offline travel pictures and Chinese phrases
 
-Shuo is an Android phrasebook for travelers in China. Find a phrase, show it in
-large simplified Chinese, and keep your own travel cards available offline.
+Shuo helps Android users communicate while traveling. Point to one of 677
+pictures or show a phrase in large simplified Chinese. Both modes work offline.
 The interface and all 310 bundled cards support **French, English, Spanish, and
 Italian**, alongside tone-marked pinyin. French is the default; your language
 choice is saved on the device.
 
-**Android 8.0+ · Version 0.2.0 · Offline phrasebook · Optional GitHub updates**
+**Android 8.0+ · Version 0.3.0 · Offline pictures and phrases · Optional GitHub updates**
 
-| Home · light | Home · dark | Presentation |
+| Transport | No cheese | Emergencies |
 | --- | --- | --- |
-| ![Light home](docs/verification/0.2.0/home-light.png) | ![Dark home](docs/verification/0.2.0/home-dark.png) | ![Large Chinese card](docs/verification/0.2.0/presentation-light.png) |
+| ![Transport](docs/verification/0.3.0/travel.png) | ![No cheese](docs/verification/0.3.0/cheese.png) | ![Emergencies](docs/verification/0.3.0/dark.png) |
+
+## Pictures
+
+Open **Pictures** in the bottom bar. Browse 11 color-coded tabs or search in
+your chosen language. Tap the eye to hide or show captions. To ask for a meal
+without cheese, open **Food** and tap the cheese picture. A red circle and slash
+appear on the tile. Tap again to undo. You can mark several pictures at once.
+Leaving Pictures clears the marks and keeps your browsing position.
+
+See the [picture library and artwork credits](docs/library/pictures.md).
 
 ## Features
 
@@ -35,11 +45,15 @@ no automatic translation service.
 
 ## Install the release APK
 
-Download the signed **[Shuo 0.2.0 APK](https://github.com/tlahitte/Shuo-APK/releases/download/v0.2.0/Shuo-0.2.0-release.apk)**
-and its [SHA-256 checksum](https://github.com/tlahitte/Shuo-APK/releases/download/v0.2.0/Shuo-0.2.0-release.apk.sha256)
-from [GitHub Releases](https://github.com/tlahitte/Shuo-APK/releases/tag/v0.2.0).
-See [release notes](docs/releases/0.2.0.md). On the build machine, release assets are
+Download the signed **[Shuo 0.3.0 APK](https://github.com/tlahitte/Shuo-APK/releases/download/v0.3.0/Shuo-0.3.0-release.apk)**
+and its [SHA-256 checksum](https://github.com/tlahitte/Shuo-APK/releases/download/v0.3.0/Shuo-0.3.0-release.apk.sha256)
+from [GitHub Releases](https://github.com/tlahitte/Shuo-APK/releases/tag/v0.3.0).
+See [release notes](docs/releases/0.3.0.md). On the build machine, release assets are
 also available in `dist/`, which is excluded from Git.
+
+If you already use 0.2.0, open **Categories → Updates** to check for the
+release. You can also install the signed APK over an existing release to keep
+your saved cards and preferences.
 
 1. Copy the APK to an Android 8.0 or newer phone.
 2. Open it with the phone's file manager and allow installation from that app when prompted.
@@ -48,7 +62,7 @@ also available in `dist/`, which is excluded from Git.
 With Android platform-tools installed, run from the download directory:
 
 ```sh
-adb install -r Shuo-0.2.0-release.apk
+adb install -r Shuo-0.3.0-release.apk
 adb shell am start -n com.shuo.travel/com.shuo.travel.MainActivity
 ```
 
@@ -190,12 +204,12 @@ destructive migration fallback is disabled.
 ./gradlew :app:connectedDebugAndroidTest  # running emulator/device required
 ```
 
-The 0.2.0 checks cover multilingual search, import/export, schema and library
+The 0.3.0 checks cover picture captions, navigation, negation, search and
+restoration. They also cover multilingual search, import/export, schema and library
 migration, saved language preferences, personal-card fallback, CRUD, favorites,
-history, and screen behavior in all four languages. Release-specific results and
-measured timings are recorded in [the release notes](docs/releases/0.2.0.md).
-Earlier design screenshots remain under `docs/verification`; the 0.2.0 evidence
-is in `docs/verification/0.2.0`.
+history, and screen behavior in all four languages. See the [release notes](docs/releases/0.3.0.md)
+and [0.3.0 screenshots](docs/verification/0.3.0). The [0.2.0 notes](docs/releases/0.2.0.md)
+include earlier migration results and performance measurements.
 
 Design references and known differences are documented in
 [the Figma mapping](docs/figma-mapping.md). Screens without dedicated designs reuse

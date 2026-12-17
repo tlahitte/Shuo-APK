@@ -96,9 +96,9 @@ class UpdateTest {
     }
 
     @Test fun availableReleaseSurvivesRestartAndClearsAfterUpgrade() = runTest {
-        val controller = UpdateController(context, this, FakeClient(release))
+        val controller = UpdateController(context, this, FakeClient(release), installedVersion = "0.2.0")
         controller.check(); advanceUntilIdle()
-        assertEquals(release, UpdateController(context, this, FakeClient()).state.value.release)
+        assertEquals(release, UpdateController(context, this, FakeClient(), installedVersion = "0.2.0").state.value.release)
         assertNull(UpdateController(context, this, FakeClient(), installedVersion = "0.3.0").state.value.release)
     }
 

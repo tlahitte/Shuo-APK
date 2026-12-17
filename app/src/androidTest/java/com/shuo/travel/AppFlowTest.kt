@@ -59,6 +59,53 @@ class AppFlowTest {
         }
     }
 
+    @Test fun pictureNegationAndReturnPosition() {
+        compose.onNodeWithTag("nav-pictures").performClick()
+        compose.onNodeWithTag("section-travel").assertIsSelected()
+        compose.onNodeWithText("Taxi").assertIsDisplayed()
+        screenshot("pictures-travel")
+        compose.onNodeWithTag("picture-grid").performScrollToNode(hasText("Téléphérique"))
+        compose.onNodeWithTag("section-meals").performClick()
+        compose.onNodeWithTag("picture-grid").performScrollToNode(hasText("Fromage"))
+        val cheese = compose.onNodeWithText("Fromage")
+        cheese.assertIsOff().performClick()
+        cheese.assertIsOn()
+        compose.onNodeWithTag("nav-pictures").assertIsSelected()
+        screenshot("pictures-no-cheese")
+        compose.onNodeWithText("Piment").performClick()
+        cheese.assertIsOn().performClick()
+        cheese.assertIsOff()
+        compose.onNodeWithText("Piment").assertIsOn()
+        compose.onNodeWithContentDescription("Masquer les noms").performClick()
+        compose.onNodeWithText("Piment").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Piment").assertIsOn()
+        screenshot("pictures-meals")
+        compose.onNodeWithTag("nav-favorites").performClick()
+        compose.onNodeWithTag("nav-pictures").performClick()
+        compose.onNodeWithTag("section-meals").assertIsSelected()
+        compose.onNodeWithContentDescription("Piment").assertIsOff()
+        compose.onNodeWithTag("section-travel").performClick()
+        compose.onNodeWithContentDescription("Téléphérique").assertIsDisplayed()
+    }
+
+    @Test fun picturesSearchAndDarkMode() {
+        compose.onNodeWithTag("nav-pictures").performClick()
+        compose.onNodeWithContentDescription("Chercher une image").performClick()
+        compose.onNodeWithTag("picture-search").performTextInput("hopital")
+        compose.onNodeWithText("Hôpital").performClick()
+        compose.onNodeWithText("Hôpital").assertIsOn()
+        compose.onNodeWithTag("picture-search").assertTextContains("hopital")
+        compose.onNodeWithContentDescription("Retour").performClick()
+        compose.onNodeWithTag("section-help").performClick()
+        compose.onNodeWithText("Hôpital").assertIsOn()
+        runBlocking { app.preferences.appearance(Appearance.DARK) }
+        compose.activityRule.scenario.recreate()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Ambulance").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("section-help").assertIsSelected()
+        compose.onNodeWithText("Hôpital").assertIsOn()
+        screenshot("pictures-emergency-dark")
+    }
+
     @Test fun searchPresentationFavoritesRotationAndHistory() {
         search("bu yao")
         compose.onNodeWithTag("search-list").performScrollToNode(hasTestTag("phrase-no-spice"))
@@ -100,6 +147,7 @@ class AppFlowTest {
         compose.activityRule.scenario.recreate()
         compose.waitUntil(10_000) { compose.onAllNodesWithText("MONTRER LA CARTE").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("Afficher la traduction").performClick()
+        compose.waitUntil(5_000) { compose.onNodeWithText("Carte modifiée").isDisplayed() }
         compose.onNodeWithText("Carte modifiée").assertIsDisplayed()
         compose.onNodeWithText("Modifier").performClick()
         compose.onNodeWithText("Supprimer cette carte").performScrollTo().performClick()

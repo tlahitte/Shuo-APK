@@ -13,8 +13,8 @@ android {
         applicationId = "com.shuo.travel"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.2.0"
+        versionCode = 3
+        versionName = "0.3.0"
         val updateRepository = providers.gradleProperty("shuoUpdateRepository").orElse("tlahitte/Shuo-APK").get()
         require(updateRepository.isEmpty() || updateRepository.matches(Regex("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")))
         buildConfigField("String", "UPDATE_REPOSITORY", "\"$updateRepository\"")
