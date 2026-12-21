@@ -1,0 +1,21 @@
+Nombre
+Shuo – Chino para viajar
+
+Descripción breve
+Muestra una frase en chino o señala una imagen, incluso sin conexión.
+
+Descripción completa
+¿Cómo preguntas dónde está la estación de metro más cercana si no hablas chino? Abre la tarjeta en Shuo y muestra la pregunta en caracteres grandes. El pinyin con marcas de tono te ayuda a pronunciarla. Si la otra persona está al otro lado de la mesa, gira la tarjeta con un toque.
+
+En un restaurante, abre Imágenes. Para pedir un plato sin queso, toca el queso para tacharlo en rojo. Vuelve a tocarlo para borrar la marca. También puedes ocultar los nombres.
+
+• Consulta 310 frases en chino simplificado en 10 categorías.
+• Explora 677 imágenes en 11 secciones, desde el transporte hasta el ocio.
+• Busca una frase en español, chino o pinyin, incluso sin tildes ni marcas de tono.
+• Crea tus propias tarjetas, guarda tus favoritas y vuelve a las que has mostrado hace poco.
+• Elige entre español, francés, inglés e italiano y ajusta el tamaño del texto chino.
+
+Shuo funciona sin conexión, sin anuncios y sin cuenta. Las tarjetas se guardan en tu dispositivo. Para trasladarlas a otro dispositivo, exporta tu biblioteca a un archivo JSON.
+
+Novedades
+Primera versión en Google Play. Muestra una frase en chino, señala una imagen o tacha un ingrediente. Las 310 frases y las 677 imágenes están disponibles sin conexión. Puedes consultar la política de privacidad en la pestaña Categorías.

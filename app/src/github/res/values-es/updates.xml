@@ -1,0 +1,24 @@
+<resources>
+    <string name="update_title">Actualizaciones</string>
+    <string name="update_current_version">Versión instalada: %1$s</string>
+    <string name="update_automatic">Comprobar automáticamente</string>
+    <string name="update_privacy">Comprueba GitHub una vez al día al abrir la aplicación. Las descargas solo empiezan cuando tú lo decides. Las tarjetas siguen disponibles sin conexión.</string>
+    <string name="update_idle">Busca una nueva versión en GitHub.</string>
+    <string name="update_checking">Buscando una actualización…</string>
+    <string name="update_current">Tienes la última versión publicada.</string>
+    <string name="update_available">La versión %1$s está disponible.</string>
+    <string name="update_downloading">Descargando la actualización…</string>
+    <string name="update_progress">%1$d %% descargado</string>
+    <string name="update_verifying">Verificando el APK…</string>
+    <string name="update_ready">La actualización está lista para instalar.</string>
+    <string name="update_unavailable">GitHub no está disponible temporalmente o no hay una versión pública accesible. Inténtalo más tarde.</string>
+    <string name="update_invalid">No se ha podido verificar esta actualización. Descárgala de nuevo o espera una nueva versión.</string>
+    <string name="update_network_error">No se ha podido conectar con GitHub. Comprueba tu conexión e inténtalo de nuevo.</string>
+    <string name="update_install_error">No se ha podido abrir el instalador de Android. Permite las instalaciones desde Shuo e inténtalo de nuevo.</string>
+    <string name="update_install_hint">Android puede pedirte que permitas las instalaciones desde Shuo y confirmes la actualización. Se conservarán tus tarjetas.</string>
+    <string name="update_install">Instalar actualización</string>
+    <string name="update_download">Descargar la versión %1$s</string>
+    <string name="update_check">Buscar actualizaciones</string>
+    <string name="update_notice">Shuo %1$s está disponible.</string>
+    <string name="update_view">Ver</string>
+</resources>

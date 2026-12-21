@@ -6,7 +6,13 @@ The interface and all 310 bundled cards support **French, English, Spanish, and
 Italian**, alongside tone-marked pinyin. French is the default; your language
 choice is saved on the device.
 
-**Android 8.0+ · Version 0.3.0 · Offline pictures and phrases · Optional GitHub updates**
+**Android 8.0+ · Version 1.0.0 · Google Play and GitHub editions**
+
+The [1.0.0 APK on GitHub](https://github.com/tlahitte/Shuo-APK/releases/tag/v1.0.0) uses the fully offline Play edition.
+It never checks for updates or installs APKs.
+Open **Categories → Privacy policy** or read the [online policy](https://tlahitte.github.io/Shuo-APK/privacy/en.html) for local storage and export details.
+See the [Play release checklist](docs/play/README.md) for signing, store assets,
+privacy hosting and testing. The latest public GitHub release is linked below.
 
 | Transport | No cheese | Emergencies |
 | --- | --- | --- |
@@ -31,7 +37,7 @@ See the [picture library and artwork credits](docs/library/pictures.md).
 - Create, edit, and delete phrases; customize category names, order, icons, and colors.
 - Choose your language, light/dark/system appearance, and Chinese text size. Menus, category labels, card translations, accessibility labels, and messages follow the selected language.
 - Import and export your library as JSON through Android's file picker.
-- Check GitHub for updates automatically or from Settings; download and install signed APKs with Android confirmation.
+- In the optional `github` flavor, check for updates and install signed APKs with Android confirmation.
 
 The starter library contains **310 short phrases in ten categories**. Three cards
 start in favorites; history records actual use. The supplied French/Chinese/pinyin
@@ -43,17 +49,18 @@ Personal cards can include all four translations. If a selected translation is
 missing, that card uses French. Custom category names stay as entered. There is
 no automatic translation service.
 
-## Install the release APK
+## Install the public GitHub APK
 
-Download the signed **[Shuo 0.3.0 APK](https://github.com/tlahitte/Shuo-APK/releases/download/v0.3.0/Shuo-0.3.0-release.apk)**
-and its [SHA-256 checksum](https://github.com/tlahitte/Shuo-APK/releases/download/v0.3.0/Shuo-0.3.0-release.apk.sha256)
-from [GitHub Releases](https://github.com/tlahitte/Shuo-APK/releases/tag/v0.3.0).
-See [release notes](docs/releases/0.3.0.md). On the build machine, release assets are
+Download the signed **[Shuo 1.0.0 APK](https://github.com/tlahitte/Shuo-APK/releases/download/v1.0.0/Shuo-1.0.0-release.apk)**
+and its [SHA-256 checksum](https://github.com/tlahitte/Shuo-APK/releases/download/v1.0.0/Shuo-1.0.0-release.apk.sha256)
+from [GitHub Releases](https://github.com/tlahitte/Shuo-APK/releases/tag/v1.0.0).
+See [release notes](docs/releases/1.0.0.md). On the build machine, release assets are
 also available in `dist/`, which is excluded from Git.
 
-If you already use 0.2.0, open **Categories → Updates** to check for the
+If you already use 0.2.0 or 0.3.0, open **Categories → Updates** to check for the
 release. You can also install the signed APK over an existing release to keep
-your saved cards and preferences.
+your saved cards and preferences. After upgrading, check GitHub Releases
+manually for future APKs or use Google Play when available.
 
 1. Copy the APK to an Android 8.0 or newer phone.
 2. Open it with the phone's file manager and allow installation from that app when prompted.
@@ -62,7 +69,7 @@ your saved cards and preferences.
 With Android platform-tools installed, run from the download directory:
 
 ```sh
-adb install -r Shuo-0.3.0-release.apk
+adb install -r Shuo-1.0.0-release.apk
 adb shell am start -n com.shuo.travel/com.shuo.travel.MainActivity
 ```
 
@@ -73,10 +80,13 @@ custom cards. A debug build uses the same package as the release but a different
 key; export its data before uninstalling it to install the release.
 
 Source repository: [tlahitte/Shuo-APK](https://github.com/tlahitte/Shuo-APK).
-The repository and its releases are public. Signing keys are stored separately
-and are never uploaded.
+The repository and its releases are public. Signing keys are stored
+outside the repository.
 
-## Updates inside Shuo
+## Optional GitHub updater flavor
+
+This section describes the optional `github` build and older 0.2.0 and 0.3.0
+releases. The published 1.0.0 APK uses the `play` flavor.
 
 Starting with 0.2.0, Shuo checks the latest stable GitHub release after the library
 is ready, at most once per 24 hours on launch. This can be switched off under
@@ -106,12 +116,12 @@ read-only content URI. No GitHub token is embedded in the app.
 
 Fork builds may override the update source with
 `-PshuoUpdateRepository=owner/repository`; an empty value disables the endpoint.
-Automatic checks are disabled in debug builds. Play Store distribution would need
-a separate update strategy and permission configuration.
+Automatic checks are disabled in debug builds. The Play build excludes
+this code, both updater permissions and its APK file provider at compile time.
 
 ## Build from source
 
-Requirements: **JDK 17**, Android SDK platform **35**, build tools **35.0.0**, and
+Requirements: **JDK 17**, Android SDK platform **36**, build tools **36.0.0**, and
 platform-tools. The included wrapper downloads Gradle 8.11.1. Initial dependency
 downloads require a network connection; phrasebook features work offline.
 
@@ -123,46 +133,47 @@ Open this folder in Android Studio, or configure the command-line SDK:
 3. Build a development APK:
 
 ```sh
-./gradlew :app:assembleDebug
+./gradlew :app:assemblePlayDebug :app:assembleGithubDebug
 ```
 
-The result is `app/build/outputs/apk/debug/app-debug.apk`.
+APKs appear under `app/build/outputs/apk/<flavor>/<buildType>/`.
+Both debug variants use the Android debug key and the real package ID.
+Use a disposable emulator for tests. The GitHub preview installs alongside a release.
 
-| Variant | Package | Signing | Purpose |
+| Task | Package | Signing | Purpose |
 | --- | --- | --- | --- |
-| `debug` | `com.shuo.travel` | Android debug key | Development |
-| `preview` | `com.shuo.travel.preview` | Android debug key | Optimized, side-by-side preview |
-| `release` | `com.shuo.travel` | Dedicated private release key | Distribution |
-
-Build the optimized preview with `./gradlew :app:assemblePreview`.
+| `:app:assembleGithubPreview` | `com.shuo.travel.preview` | Debug | Side-by-side preview |
+| `:app:assembleGithubRelease` | `com.shuo.travel` | Original app key | Direct distribution, code 4 |
+| `:app:bundlePlayRelease` | `com.shuo.travel` | Upload key | Google Play, code 5 |
 
 ### Sign a release
 
-Set these environment variables through a private shell file or CI secrets:
+The GitHub build reads `SHUO_KEYSTORE`, `SHUO_STORE_PASSWORD`, `SHUO_KEY_ALIAS`
+and `SHUO_KEY_PASSWORD`. The Play bundle reads `SHUO_UPLOAD_KEYSTORE` and
+`SHUO_UPLOAD_PASSWORD` for alias `shuo-upload`. Keep both sets of signing
+credentials outside the repository and back them up securely.
 
-| Variable | Value |
-| --- | --- |
-| `SHUO_KEYSTORE` | Absolute path to the release keystore |
-| `SHUO_STORE_PASSWORD` | Keystore password |
-| `SHUO_KEY_ALIAS` | Signing key alias |
-| `SHUO_KEY_PASSWORD` | Signing key password |
-
-On the original build machine, the private signing file is stored outside the
-repository in the sibling `Shuo-APK-signing` directory:
+On the original build machine, use the private shell files in the sibling directory.
 
 ```sh
 . ../Shuo-APK-signing/signing.env
-./gradlew :app:assembleRelease :app:lintRelease
+. ../Shuo-APK-signing/play-upload.env
+./gradlew :app:assembleGithubRelease :app:bundlePlayRelease :app:lintGithubRelease :app:lintPlayRelease
+python3 scripts/check-play.py /path/to/bundletool-all.jar
 ```
 
-The signed APK is `app/build/outputs/apk/release/app-release.apk`. For Google Play,
-`./gradlew :app:bundleRelease` builds an Android App Bundle. Store publication is
-separate from building an APK.
+Use [bundletool](https://github.com/google/bundletool/releases) for the last step.
+The check validates the bundle structure, package, target, permissions, offline languages,
+native alignment and updater exclusion. Check the signature separately.
 
-Back up the keystore **and its credentials** securely. Reuse the same key and
-increase `versionCode` for future updates. Never commit or attach the private
-signing directory to a release. The public signing certificate fingerprint is
-recorded in the release notes.
+- GitHub APK — `app/build/outputs/apk/github/release/app-github-release.apk`
+- Play bundle — `app/build/outputs/bundle/playRelease/app-play-release.aab`
+
+Google Play signs delivered APKs. Configure the existing app signing key in
+Play Console to preserve upgrades from GitHub installs. A locally assembled
+`playRelease` APK uses the upload key. For direct upgrade tests, use bundletool
+to generate APKs from the AAB with the original signing key. Increase both
+version codes beyond 5 for the next pair of builds, keeping Play higher.
 
 ## Develop the phrase library
 
@@ -188,8 +199,8 @@ IDs, timestamps, colors, icons, and category references. Limits are 5 MiB, 10,00
 phrases, and 200 categories. Invalid imports leave the database unchanged.
 
 Cards stay on the device. No card content is sent to GitHub, and there is no
-analytics service, account, or broad storage access. Internet access is used for
-update checks and APK downloads. Automatic cloud backup and device transfer are
+analytics service, account, or broad storage access. Only the GitHub flavor requests
+internet access for update checks and APK downloads. Automatic cloud backup and device transfer are
 disabled. **Export JSON before uninstalling** or moving to another device.
 
 ## Project and validation
@@ -200,11 +211,14 @@ and an MVVM/StateFlow model. Both Room schemas are checked in under
 destructive migration fallback is disabled.
 
 ```sh
-./gradlew :app:testDebugUnitTest :app:lintDebug
-./gradlew :app:connectedDebugAndroidTest  # running emulator/device required
+./gradlew :app:testPlayDebugUnitTest :app:testGithubDebugUnitTest
+# Run on a disposable emulator. Tests clear the installed library.
+./gradlew :app:connectedPlayDebugAndroidTest
+./gradlew :app:connectedGithubDebugAndroidTest
 ```
 
-The 0.3.0 checks cover picture captions, navigation, negation, search and
+The 1.0.0 checks verify localized Play privacy screens and GitHub-only updates.
+The shared tests cover picture captions, navigation, negation, search and
 restoration. They also cover multilingual search, import/export, schema and library
 migration, saved language preferences, personal-card fallback, CRUD, favorites,
 history, and screen behavior in all four languages. See the [release notes](docs/releases/0.3.0.md)

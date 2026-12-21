@@ -1,0 +1,21 @@
+App name
+Shuo – Chinese for Travel
+
+Short description
+Show a Chinese phrase or point to a picture, even when you’re offline.
+
+Full description
+How do you ask where the nearest subway station is if you don’t speak Chinese? Open the card in Shuo and show the question in large Chinese characters. Pinyin with tone marks helps you say it aloud. If someone is sitting across the table, rotate the card with a tap.
+
+At a restaurant, switch to Pictures. To ask for a dish without cheese, tap the cheese to cross it out in red. Tap again to clear the mark. You can also hide the captions.
+
+• Browse 310 Simplified Chinese phrases in 10 categories.
+• Explore 677 pictures in 11 sections, from transport to leisure.
+• Search for a phrase in English, Chinese or pinyin, even without tone marks.
+• Write your own cards, save favorites and revisit the cards you’ve shown recently.
+• Choose English, French, Spanish or Italian and adjust the Chinese text size.
+
+Shuo works offline, with no ads or account. Cards stay on your device. To move them to another device, export your library as a JSON file.
+
+What’s new
+First release on Google Play. Show a Chinese phrase, point to a picture or cross out an ingredient. All 310 phrases and 677 pictures work offline. You can read the privacy policy in the Categories tab.

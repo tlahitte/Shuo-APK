@@ -133,26 +133,4 @@
     <string name="icon_wallet">Payment</string>
     <string name="icon_landmark">Sightseeing</string>
     <string name="icon_other">Other</string>
-    <string name="update_title">Updates</string>
-    <string name="update_current_version">Installed version: %1$s</string>
-    <string name="update_automatic">Check automatically</string>
-    <string name="update_privacy">Checks GitHub once a day when you open the app. Downloads start only when you choose. Cards remain available offline.</string>
-    <string name="update_idle">Check GitHub for a new version.</string>
-    <string name="update_checking">Checking for an update…</string>
-    <string name="update_current">You have the latest published version.</string>
-    <string name="update_available">Version %1$s is available.</string>
-    <string name="update_downloading">Downloading the update…</string>
-    <string name="update_progress">%1$d %% downloaded</string>
-    <string name="update_verifying">Verifying the APK…</string>
-    <string name="update_ready">The update is ready to install.</string>
-    <string name="update_unavailable">GitHub is temporarily unavailable or no public release can be accessed. Try again later.</string>
-    <string name="update_invalid">This update could not be verified. Download it again or wait for a new release.</string>
-    <string name="update_network_error">Could not connect to GitHub. Check your connection and try again.</string>
-    <string name="update_install_error">Could not open the Android installer. Allow installations from Shuo and try again.</string>
-    <string name="update_install_hint">Android may ask you to allow installations from Shuo and confirm the update. Your cards will be kept.</string>
-    <string name="update_install">Install update</string>
-    <string name="update_download">Download version %1$s</string>
-    <string name="update_check">Check for updates</string>
-    <string name="update_notice">Shuo %1$s is available.</string>
-    <string name="update_view">View</string>
 </resources>

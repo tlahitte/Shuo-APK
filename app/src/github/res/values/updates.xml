@@ -1,0 +1,24 @@
+<resources>
+    <string name="update_title">Mises à jour</string>
+    <string name="update_current_version">Version installée : %1$s</string>
+    <string name="update_automatic">Vérifier automatiquement</string>
+    <string name="update_privacy">Une vérification par jour au lancement, via GitHub. Aucun téléchargement automatique. Les cartes restent disponibles hors ligne.</string>
+    <string name="update_idle">Recherchez une nouvelle version sur GitHub.</string>
+    <string name="update_checking">Recherche d’une mise à jour…</string>
+    <string name="update_current">Vous utilisez la dernière version publiée.</string>
+    <string name="update_available">La version %1$s est disponible.</string>
+    <string name="update_downloading">Téléchargement de la mise à jour…</string>
+    <string name="update_progress">%1$d %% téléchargés</string>
+    <string name="update_verifying">Vérification de l’APK…</string>
+    <string name="update_ready">La mise à jour est prête à installer.</string>
+    <string name="update_unavailable">GitHub est temporairement indisponible ou aucune version publique n’est accessible. Réessayez plus tard.</string>
+    <string name="update_invalid">Impossible de valider cette mise à jour. Téléchargez-la à nouveau ou attendez une nouvelle publication.</string>
+    <string name="update_network_error">Connexion à GitHub impossible. Vérifiez votre connexion puis réessayez.</string>
+    <string name="update_install_error">Impossible d’ouvrir l’installateur Android. Réessayez après avoir autorisé les installations depuis Shuo.</string>
+    <string name="update_install_hint">Android peut demander d’autoriser les installations depuis Shuo, puis de confirmer la mise à jour. Vos cartes seront conservées.</string>
+    <string name="update_install">Installer la mise à jour</string>
+    <string name="update_download">Télécharger la version %1$s</string>
+    <string name="update_check">Rechercher une mise à jour</string>
+    <string name="update_notice">Shuo %1$s est disponible.</string>
+    <string name="update_view">Voir</string>
+</resources>

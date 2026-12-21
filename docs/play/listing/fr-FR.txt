@@ -1,0 +1,21 @@
+Nom
+Shuo – Chinois en voyage
+
+Description courte
+Montrez une phrase en chinois ou pointez une image, même hors ligne.
+
+Description complète
+Comment demander où se trouve le métro quand on ne parle pas chinois ? Ouvrez la carte dans Shuo et montrez la question en grands caractères. Le pinyin avec les tons vous aide à la prononcer. Touchez le bouton de rotation si la personne est assise en face de vous.
+
+Au restaurant, passez aux images. Pour demander un plat sans fromage, touchez le fromage pour le barrer en rouge. Touchez-le à nouveau pour effacer la marque. Vous pouvez aussi masquer les légendes.
+
+• Retrouvez 310 phrases en chinois simplifié dans 10 catégories.
+• Parcourez 677 images classées en 11 thèmes, des transports aux loisirs.
+• Recherchez une phrase en français, en chinois ou en pinyin, même sans accents.
+• Créez vos propres cartes, enregistrez vos favoris et retrouvez les dernières cartes montrées.
+• Choisissez le français, l’anglais, l’espagnol ou l’italien et réglez la taille du texte chinois.
+
+Shuo fonctionne hors ligne, sans publicité et sans compte. Les cartes restent sur votre appareil. Pour les transférer, exportez votre bibliothèque dans un fichier JSON.
+
+Nouveautés
+Première version sur Google Play. Montrez une phrase en chinois, pointez une image ou barrez un ingrédient. Les 310 phrases et 677 images sont accessibles sans connexion. Retrouvez la politique de confidentialité dans l’onglet Catégories.

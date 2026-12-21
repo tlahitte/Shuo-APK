@@ -13,3 +13,4 @@ signing.env
 keystore.properties
 dist/
 .DS_Store
+*.env

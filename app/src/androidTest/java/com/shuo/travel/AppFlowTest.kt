@@ -233,7 +233,13 @@ class AppFlowTest {
             compose.waitUntil(5000) { runBlocking { app.preferences.preferences.first().language == language } }
             val libraryTitle = listOf("Votre bibliothèque", "Your library", "Tu biblioteca", "La tua raccolta")[language.ordinal]
             compose.waitUntil(10000) { compose.onAllNodesWithText(libraryTitle).fetchSemanticsNodes().isNotEmpty() }
-            compose.onNodeWithText(listOf("Mises à jour", "Updates", "Actualizaciones", "Aggiornamenti")[language.ordinal]).performScrollTo().assertIsDisplayed()
+            if (BuildConfig.FLAVOR == "play") {
+                compose.onNodeWithTag("privacy").performScrollTo().assertIsDisplayed().performClick()
+                compose.onNodeWithTag("privacy-body").assertIsDisplayed()
+                compose.onNodeWithTag("privacy-close").performClick()
+            } else {
+                compose.onNodeWithText(listOf("Mises à jour", "Updates", "Actualizaciones", "Aggiornamenti")[language.ordinal]).performScrollTo().assertIsDisplayed()
+            }
             screenshot("language-${language.tag}")
             compose.activityRule.scenario.recreate()
             compose.waitUntil(10000) { compose.onAllNodesWithText(libraryTitle).fetchSemanticsNodes().isNotEmpty() }

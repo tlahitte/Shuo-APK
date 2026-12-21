@@ -1,0 +1,24 @@
+<resources>
+    <string name="update_title">Aggiornamenti</string>
+    <string name="update_current_version">Versione installata: %1$s</string>
+    <string name="update_automatic">Controlla automaticamente</string>
+    <string name="update_privacy">Controlla GitHub una volta al giorno all’apertura dell’app. I download iniziano solo quando lo scegli. Le schede restano disponibili offline.</string>
+    <string name="update_idle">Cerca una nuova versione su GitHub.</string>
+    <string name="update_checking">Ricerca di un aggiornamento…</string>
+    <string name="update_current">Hai l’ultima versione pubblicata.</string>
+    <string name="update_available">È disponibile la versione %1$s.</string>
+    <string name="update_downloading">Download dell’aggiornamento…</string>
+    <string name="update_progress">%1$d %% scaricato</string>
+    <string name="update_verifying">Verifica dell’APK…</string>
+    <string name="update_ready">L’aggiornamento è pronto per l’installazione.</string>
+    <string name="update_unavailable">GitHub è temporaneamente non disponibile oppure nessuna versione pubblica è accessibile. Riprova più tardi.</string>
+    <string name="update_invalid">Impossibile verificare questo aggiornamento. Scaricalo di nuovo o attendi una nuova versione.</string>
+    <string name="update_network_error">Impossibile connettersi a GitHub. Controlla la connessione e riprova.</string>
+    <string name="update_install_error">Impossibile aprire il programma di installazione Android. Consenti le installazioni da Shuo e riprova.</string>
+    <string name="update_install_hint">Android potrebbe chiederti di consentire le installazioni da Shuo e confermare l’aggiornamento. Le tue schede saranno conservate.</string>
+    <string name="update_install">Installa aggiornamento</string>
+    <string name="update_download">Scarica la versione %1$s</string>
+    <string name="update_check">Cerca aggiornamenti</string>
+    <string name="update_notice">È disponibile Shuo %1$s.</string>
+    <string name="update_view">Visualizza</string>
+</resources>

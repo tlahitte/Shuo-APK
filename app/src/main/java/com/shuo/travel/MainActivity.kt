@@ -39,12 +39,6 @@ class MainActivity : ComponentActivity() {
                 if (state.ready && state.preferences.language != activityLanguage) recreate()
             }
             ReportDrawnWhen { state.ready }
-            LaunchedEffect(state.ready) {
-                if (state.ready && !BuildConfig.DEBUG) {
-                    kotlinx.coroutines.delay(2_000)
-                    model.updates.check(manual = false)
-                }
-            }
             ShuoLocale(state.preferences.language) {
             ShuoTheme(state.preferences.appearance) {
                 val dark = LocalDark.current

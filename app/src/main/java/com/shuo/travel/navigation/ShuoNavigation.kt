@@ -19,7 +19,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.*
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
@@ -40,9 +39,6 @@ import com.shuo.travel.ui.screens.*
     }
     val snackbar = remember { SnackbarHostState() }
     LaunchedEffect(model) { model.messages.collect { snackbar.showSnackbar(it) } }
-    val updateState by model.updates.state.collectAsStateWithLifecycle()
-    val updateNotice = stringResource(R.string.update_notice, updateState.release?.version?.toString().orEmpty())
-    val viewUpdate = stringResource(R.string.update_view)
     val back: () -> Unit = { nav.popBackStack(); Unit }
     val open: (com.shuo.travel.domain.Phrase) -> Unit = { nav.navigate("present/${it.id}") }
     val add = { nav.navigate("add") }
@@ -55,12 +51,8 @@ import com.shuo.travel.ui.screens.*
             launchSingleTop = true
         }
     }
-    LaunchedEffect(updateState.release?.version) {
-        if (updateState.release != null && route != "settings") {
-            if (snackbar.showSnackbar(updateNotice, viewUpdate, withDismissAction = true,
-                    duration = SnackbarDuration.Long) == SnackbarResult.ActionPerformed)
-                if (dirtyEdit) pendingTab = "settings" else switchTab("settings")
-        }
+    model.distribution.Effects(state.ready, route, snackbar) {
+        if (dirtyEdit) pendingTab = "settings" else switchTab("settings")
     }
     Scaffold(containerColor = MaterialTheme.colorScheme.background, contentWindowInsets = WindowInsets(0),
         snackbarHost = { SnackbarHost(snackbar) },

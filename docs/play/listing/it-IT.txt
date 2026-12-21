@@ -1,0 +1,21 @@
+Nome
+Shuo – Cinese in viaggio
+
+Descrizione breve
+Mostra una frase in cinese o indica un’immagine, anche senza connessione.
+
+Descrizione completa
+Come chiedi dov’è la stazione della metro più vicina se non parli cinese? Apri la scheda in Shuo e mostra la domanda a caratteri grandi. Il pinyin con i segni dei toni ti aiuta a pronunciarla. Se l’altra persona è seduta di fronte a te, ruota la scheda con un tocco.
+
+Al ristorante, passa alla scheda Immagini. Per chiedere un piatto senza formaggio, tocca il formaggio per barrarlo in rosso. Toccalo di nuovo per cancellare il segno. Puoi anche nascondere i nomi.
+
+• Consulta 310 frasi in cinese semplificato divise in 10 categorie.
+• Esplora 677 immagini in 11 sezioni, dai trasporti al tempo libero.
+• Cerca una frase in italiano, cinese o pinyin, anche senza accenti o segni dei toni.
+• Crea le tue schede, salva le preferite e ritrova quelle che hai mostrato di recente.
+• Scegli tra italiano, francese, inglese e spagnolo e regola la dimensione dei caratteri cinesi.
+
+Shuo funziona offline, senza pubblicità e senza account. Le schede restano sul dispositivo. Per trasferirle su un altro dispositivo, esporta la raccolta in un file JSON.
+
+Novità
+Prima versione su Google Play. Mostra una frase in cinese, indica un’immagine o barra un ingrediente. Tutte le 310 frasi e le 677 immagini sono disponibili offline. La scheda Categorie contiene l’informativa sulla privacy.

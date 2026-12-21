@@ -38,7 +38,7 @@ import java.util.UUID
         Header(stringResource(R.string.library), stringResource(R.string.library_count, state.phrases.size, state.categories.size), action = {
             Action("plus", stringResource(R.string.add_category), true) { creating = true }
         })
-        UpdateSection(model.updates)
+        model.distribution.Settings()
         Section(stringResource(R.string.categories), if (reorder) stringResource(R.string.done) else stringResource(R.string.reorder)) { reorder = !reorder }
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             state.categories.chunked(2).forEach { row ->

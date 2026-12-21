@@ -5,8 +5,6 @@ import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.shuo.travel.ShuoApplication
-import com.shuo.travel.BuildConfig
-import com.shuo.travel.update.*
 import com.shuo.travel.R
 import com.shuo.travel.data.*
 import com.shuo.travel.domain.*
@@ -21,7 +19,7 @@ data class UiState(val phrases: List<Phrase> = emptyList(), val categories: List
 class LibraryViewModel(application: Application) : AndroidViewModel(application) {
     private val app = application as ShuoApplication
     private val repository = app.library
-    val updates = UpdateController(app, viewModelScope, GitHubUpdateClient(app, BuildConfig.UPDATE_REPOSITORY, BuildConfig.VERSION_NAME))
+    val distribution = Distribution(app, viewModelScope)
     private val loading = MutableStateFlow<Pair<Boolean, String?>>(false to null)
     private val messageChannel = Channel<String>(Channel.BUFFERED)
     val messages = messageChannel.receiveAsFlow()

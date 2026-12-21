@@ -8,16 +8,12 @@ plugins {
 
 android {
     namespace = "com.shuo.travel"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "com.shuo.travel"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 3
-        versionName = "0.3.0"
-        val updateRepository = providers.gradleProperty("shuoUpdateRepository").orElse("tlahitte/Shuo-APK").get()
-        require(updateRepository.isEmpty() || updateRepository.matches(Regex("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")))
-        buildConfigField("String", "UPDATE_REPOSITORY", "\"$updateRepository\"")
+        targetSdk = 36
+        versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {
@@ -30,12 +26,38 @@ android {
                 keyPassword = providers.environmentVariable("SHUO_KEY_PASSWORD").orNull
             }
         }
+        create("upload") {
+            providers.environmentVariable("SHUO_UPLOAD_KEYSTORE").orNull?.let { path ->
+                storeFile = file(path)
+                storePassword = providers.environmentVariable("SHUO_UPLOAD_PASSWORD").orNull
+                keyAlias = "shuo-upload"
+                keyPassword = storePassword
+            }
+        }
+    }
+    // Distribute font and icon license notices with each copy of the app.
+    sourceSets.getByName("main").assets.srcDir(rootProject.file("docs/licenses"))
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("github") {
+            dimension = "distribution"
+            versionCode = 4
+            signingConfig = signingConfigs.getByName("release")
+            val repo = providers.gradleProperty("shuoUpdateRepository").orElse("tlahitte/Shuo-APK").get()
+            require(repo.isEmpty() || repo.matches(Regex("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+")))
+            buildConfigField("String", "UPDATE_REPOSITORY", "\"$repo\"")
+        }
+        create("play") {
+            dimension = "distribution"
+            // Keep the Play build installable over the same version from GitHub.
+            versionCode = 5
+            signingConfig = signingConfigs.getByName("upload")
+        }
     }
     buildTypes {
         release {
             isMinifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("release")
         }
         create("preview") {
             initWith(getByName("release"))
@@ -55,6 +77,11 @@ android {
     bundle { language { enableSplit = false } }
     testOptions { unitTests.isIncludeAndroidResources = true }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+}
+androidComponents {
+    beforeVariants(selector().withBuildType("preview")) {
+        if (it.productFlavors.any { flavor -> flavor.second == "play" }) it.enable = false
+    }
 }
 ksp { arg("room.schemaLocation", "$projectDir/schemas") }
 
